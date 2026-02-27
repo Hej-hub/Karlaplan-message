@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karlaplan Massage | Stockholm</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone-dark:  #2c2620;
+    --stone-mid:   #4a3f36;
+    --stone:       #7a6a5e;
+    --stone-light: #b0a090;
+    --sand:        #d8cfc4;
+    --cream:       #f0ebe3;
+    --warm-white:  #faf8f4;
+    --sage:        #8a9e8c;
+    --sage-light:  #b8c9b8;
+    --sage-pale:   #dde8dd;
+    --blush:       #d4a898;
+    --blush-light: #e8c8bc;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--stone-mid);
+    font-family: 'Jost', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ══ NAV ══ */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    padding: 2rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 300;
+    transition: all 0.5s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(250,248,244,0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(176,160,144,0.2);
+    padding: 1.3rem 5rem;
+  }
+
+  .logo {
+    display: flex; flex-direction: column; gap: 2px;
+    text-align: center;
+  }
+
+  .logo-main {
+    font-family: 'Cormorant', serif;
+    font-size: 1.6rem; font-weight: 300;
+    letter-spacing: 6px; color: var(--stone-dark);
+    text-transform: uppercase; line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 0.55rem; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--stone-light);
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none; align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--stone); text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--stone-dark); }
+
+  .nav-book {
+    border: 1px solid var(--stone-mid) !important;
+    color: var(--stone-dark) !important;
+    padding: 0.6rem 1.8rem;
+    transition: all 0.3s !important;
+  }
+
+  .nav-book:hover {
+    background: var(--stone-dark) !important;
+    color: var(--warm-white) !important;
+  }
+
+  /* ══ HERO ══ */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--stone-dark);
+    display: flex; align-items: center;
+    padding: 10rem 5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  /* Organic blob shapes */
+  .hero-blob-1 {
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(138,158,140,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+
+  .hero-blob-2 {
+    position: absolute; bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(212,168,152,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: blobFloat 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -15px) scale(1.05); }
+  }
+
+  .hero-left-content { position: relative; z-index: 2; }
+
+  .hero-tag {
+    font-size: 0.6rem; letter-spacing: 6px;
+    text-transform: uppercase; color: var(--sage-light);
+    margin-bottom: 2.5rem; display: block;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant', serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--warm-white);
+    margin-bottom: 2rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic; color: var(--blush-light);
+    display: block;
+  }
+
+  .hero-title .ghost {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.15);
+    font-size: 0.6em; letter-spacing: 4px;
+    display: block; font-style: normal;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem; line-height: 2;
+    color: rgba(216,207,196,0.65);
+    font-weight: 300; max-width: 380px;
+    margin-bottom: 3rem;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; align-items: center;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .btn-sage {
+    background: var(--sage);
+    color: var(--warm-white); text-decoration: none;
+    padding: 1rem 2.5rem;
+    font-size: 0.7rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400;
+    transition: all 0.3s;
+  }
+
+  .btn-sage:hover {
+    background: var(--sage-light);
+    color: var(--stone-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(138,158,140,0.3);
+  }
+
+  .btn-ghost-white {
+    color: rgba(216,207,196,0.6); text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 300;
+    border-bottom: 1px solid rgba(216,207,196,0.25);
+    padding-bottom: 2px; transition: all 0.3s;
+  }
+
+  .btn-ghost-white:hover {
+    color: var(--warm-white);
+    border-color: rgba(216,207,196,0.6);
+  }
+
+  /* Hero right */
+  .hero-right {
+    background: var(--cream);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-right-visual {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10rem;
+    background: linear-gradient(135deg, var(--sage-pale) 0%, var(--cream) 60%, var(--blush-light) 100%);
+    position: relative;
+  }
+
+  .hero-right-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 40% at 30% 40%, rgba(138,158,140,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 70% 70%, rgba(212,168,152,0.15) 0%, transparent 60%);
+  }
+
+  .hero-right-bottom {
+    background: var(--sage-pale);
+    padding: 2.5rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px; border-top: 1px solid rgba(138,158,140,0.2);
+  }
+
+  .mini-stat {
+    padding: 0 1.5rem;
+    border-right: 1px solid rgba(138,158,140,0.2);
+    text-align: center;
+  }
+
+  .mini-stat:last-child { border-right: none; }
+
+  .mini-num {
+    font-family: 'Cormorant', serif;
+    font-size: 2.2rem; font-weight: 300;
+    color: var(--stone-dark); line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .mini-label {
+    font-size: 0.6rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--stone);
+    font-weight: 300;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══ STRIP ══ */
+  .strip {
+    background: var(--sage);
+    padding: 1rem 0; overflow: hidden; white-space: nowrap;
+  }
+
+  .strip-inner {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-size: 0.65rem; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--warm-white);
+    font-weight: 300;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ══ SHARED ══ */
+  .section { padding: 7rem 5rem; position: relative; z-index: 2; }
+
+  .eyebrow {
+    font-size: 0.6rem; letter-spacing: 6px;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .eyebrow::before {
+    content: ''; width: 20px; height: 1px;
+    background: var(--sage);
+  }
+
+  .sec-title {
+    font-family: 'Cormorant', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300; color: var(--stone-dark);
+    line-height: 1.1;
+  }
+
+  .sec-title em {
+    font-style: italic; color: var(--sage);
+  }
+
+  /* ══ TREATMENTS ══ */
+  .treatments-bg { background: var(--warm-white); }
+
+  .treatments-inner { max-width: 1200px; margin: 0 auto; }
+
+  .treat-head {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 4rem;
+  }
+
+  .treat-link {
+    color: var(--stone-light); text-decoration: none;
+    font-size: 0.68rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 300;
+    border-bottom: 1px solid var(--sand);
+    padding-bottom: 2px; transition: all 0.3s;
+  }
+
+  .treat-link:hover { color: var(--stone-dark); border-color: var(--stone-dark); }
+
+  .treat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .treat-card {
+    background: var(--cream);
+    padding: 3rem 2.5rem;
+    border-bottom: 2px solid transparent;
+    transition: all 0.4s; position: relative;
+    overflow: hidden;
+  }
+
+  .treat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 0;
+    background: linear-gradient(to bottom, rgba(138,158,140,0.08), transparent);
+    transition: height 0.4s;
+  }
+
+  .treat-card:hover {
+    border-bottom-color: var(--sage);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(44,38,32,0.08);
+  }
+
+  .treat-card:hover::before { height: 100%; }
+
+  .treat-icon {
+    font-size: 2.2rem; margin-bottom: 1.5rem; display: block;
+  }
+
+  .treat-name {
+    font-family: 'Cormorant', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--stone-dark); margin-bottom: 0.5rem;
+  }
+
+  .treat-duration {
+    font-size: 0.62rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 1rem;
+  }
+
+  .treat-desc {
+    font-size: 0.85rem; color: var(--stone);
+    line-height: 1.9; font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .treat-price {
+    font-family: 'Cormorant', serif;
+    font-size: 1.6rem; font-weight: 300;
+    color: var(--stone-dark);
+  }
+
+  .treat-price span {
+    font-size: 0.8rem; font-family: 'Jost', sans-serif;
+    color: var(--stone-light); font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  /* ══ EXPERIENCE ══ */
+  .exp-section { background: var(--stone-dark); }
+
+  .exp-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 7rem; align-items: center;
+  }
+
+  .exp-text .eyebrow { color: var(--sage-light); }
+  .exp-text .eyebrow::before { background: var(--sage-light); }
+  .exp-text .sec-title { color: var(--warm-white); }
+  .exp-text .sec-title em { color: var(--blush-light); }
+
+  .exp-text p {
+    font-size: 0.9rem; line-height: 2;
+    color: rgba(216,207,196,0.6);
+    font-weight: 300; margin-top: 1.5rem;
+  }
+
+  .exp-pillars {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 3rem;
+  }
+
+  .pillar {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: padding-left 0.3s;
+  }
+
+  .pillar:last-child { border-bottom: none; }
+  .pillar:hover { padding-left: 0.5rem; }
+
+  .pillar-dot {
+    width: 10px; height: 10px;
+    background: var(--sage);
+    border-radius: 50%; flex-shrink: 0;
+    margin-top: 5px;
+    transition: background 0.3s;
+  }
+
+  .pillar:hover .pillar-dot { background: var(--blush); }
+
+  .pillar-title {
+    font-family: 'Cormorant', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--warm-white); margin-bottom: 0.3rem;
+  }
+
+  .pillar-desc {
+    font-size: 0.82rem; color: rgba(216,207,196,0.5);
+    line-height: 1.7; font-weight: 300;
+  }
+
+  /* Experience visual */
+  .exp-visual { position: relative; }
+
+  .exp-box {
+    background: linear-gradient(135deg, var(--stone-mid), var(--stone-dark));
+    border: 1px solid rgba(255,255,255,0.06);
+    height: 500px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; position: relative; overflow: hidden;
+  }
+
+  .exp-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(138,158,140,0.1) 0%, transparent 60%);
+  }
+
+  .exp-corner {
+    position: absolute;
+    width: 50px; height: 50px;
+  }
+
+  .exp-corner.tl {
+    top: 0; left: 0;
+    border-top: 1px solid var(--sage);
+    border-left: 1px solid var(--sage);
+  }
+
+  .exp-corner.br {
+    bottom: 0; right: 0;
+    border-bottom: 1px solid var(--blush);
+    border-right: 1px solid var(--blush);
+  }
+
+  /* ══ PRICING ══ */
+  .pricing-bg { background: var(--cream); }
+
+  .pricing-inner { max-width: 900px; margin: 0 auto; }
+
+  .pricing-head { text-align: center; margin-bottom: 4rem; }
+  .pricing-head .eyebrow { justify-content: center; }
+
+  .price-list {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid rgba(176,160,144,0.2);
+  }
+
+  .price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.8rem 2.5rem;
+    border-bottom: 1px solid rgba(176,160,144,0.15);
+    transition: background 0.3s;
+  }
+
+  .price-row:last-child { border-bottom: none; }
+  .price-row:hover { background: rgba(138,158,140,0.05); }
+
+  .price-info { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .price-name {
+    font-family: 'Cormorant', serif;
+    font-size: 1.2rem; font-weight: 400; color: var(--stone-dark);
+  }
+
+  .price-detail {
+    font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--stone-light);
+    font-weight: 300;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant', serif;
+    font-size: 1.6rem; font-weight: 300; color: var(--stone-dark);
+    white-space: nowrap;
+  }
+
+  .price-amount small {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; color: var(--stone-light);
+    font-weight: 300;
+  }
+
+  .price-note {
+    text-align: center; margin-top: 2rem;
+    font-size: 0.75rem; color: var(--stone-light);
+    font-weight: 300; letter-spacing: 1px;
+  }
+
+  /* ══ CONTACT ══ */
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 7rem; align-items: start;
+  }
+
+  .c-items { margin-top: 3rem; }
+
+  .c-row {
+    display: flex; gap: 1.2rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid rgba(176,160,144,0.15);
+    align-items: flex-start;
+  }
+
+  .c-row:last-child { border-bottom: none; }
+
+  .c-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(138,158,140,0.3);
+    background: var(--sage-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+
+  .c-lbl {
+    font-size: 0.58rem; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 0.35rem;
+  }
+
+  .c-val {
+    font-size: 0.9rem; color: var(--stone-mid);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  /* Form */
+  .form-intro {
+    font-family: 'Cormorant', serif;
+    font-size: 1.5rem; font-style: italic;
+    font-weight: 300; color: var(--stone-dark);
+    margin-bottom: 2rem; line-height: 1.4;
+  }
+
+  .bform { display: flex; flex-direction: column; gap: 1rem; }
+
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .fg { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .fg label {
+    font-size: 0.58rem; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--stone-light);
+    font-weight: 300;
+  }
+
+  .fg input, .fg select, .fg textarea {
+    background: var(--cream);
+    border: none;
+    border-bottom: 1px solid rgba(176,160,144,0.4);
+    color: var(--stone-dark);
+    padding: 0.9rem 0.5rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem; font-weight: 300;
+    outline: none; resize: none;
+    transition: border-color 0.3s; -webkit-appearance: none;
+  }
+
+  .fg input:focus, .fg select:focus, .fg textarea:focus {
+    border-bottom-color: var(--sage);
+  }
+
+  .fg input::placeholder, .fg textarea::placeholder {
+    color: rgba(122,106,94,0.4);
+  }
+
+  .fg select option { background: var(--warm-white); }
+
+  .fsub {
+    align-self: flex-start;
+    background: var(--stone-dark); color: var(--warm-white);
+    border: none; padding: 1rem 3rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 400;
+    cursor: pointer; transition: all 0.3s;
+  }
+
+  .fsub:hover {
+    background: var(--sage);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(138,158,140,0.3);
+  }
+
+  /* ══ FOOTER ══ */
+  footer {
+    background: var(--stone-dark);
+    padding: 4rem 5rem 2.5rem;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 5rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 2rem;
+  }
+
+  .f-logo-main {
+    font-family: 'Cormorant', serif;
+    font-size: 1.5rem; font-weight: 300;
+    letter-spacing: 5px; color: var(--warm-white);
+    text-transform: uppercase;
+  }
+
+  .f-logo-sub {
+    font-size: 0.5rem; letter-spacing: 5px;
+    text-transform: uppercase; color: rgba(176,160,144,0.4);
+    margin-bottom: 1rem;
+  }
+
+  .f-desc {
+    font-size: 0.83rem; color: rgba(176,160,144,0.45);
+    line-height: 1.9; font-weight: 300; max-width: 280px;
+  }
+
+  .fcol-title {
+    font-size: 0.58rem; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--sage-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .fcol a {
+    color: rgba(176,160,144,0.45); text-decoration: none;
+    font-size: 0.82rem; font-weight: 300; transition: color 0.3s;
+  }
+
+  .fcol a:hover { color: var(--warm-white); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-bottom p { font-size: 0.68rem; color: rgba(176,160,144,0.25); }
+
+  /* ══ REVEAL ══ */
+  .reveal {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.on { opacity: 1; transform: none; }
+
+  /* ══ RESPONSIVE ══ */
+  @media (max-width: 1024px) {
+    nav, nav.scrolled { padding: 1.3rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 8rem 2rem 4rem; }
+    .hero-right { height: 350px; }
+    .section { padding: 5rem 2rem; }
+    .treat-grid { grid-template-columns: 1fr; }
+    .exp-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .frow { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    footer { padding: 3rem 2rem 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-main">Karlaplan</div>
+    <div class="logo-sub">Massage & Spa · Stockholm</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#behandlingar">Behandlingar</a></li>
+    <li><a href="#omoss">Om oss</a></li>
+    <li><a href="#priser">Priser</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="#kontakt" class="nav-book">Boka tid</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-left-content">
+      <span class="hero-tag">Karlaplan · Stockholm · Sedan 2012</span>
+      <h1 class="hero-title">
+        Ro för<br>
+        <em>kropp & själ</em>
+        <span class="ghost">— din fristad i staden</span>
+      </h1>
+      <p class="hero-desc">
+        Välkommen till Karlaplan Massage — ett lugnt och omsorgsfullt spa mitt i Stockholm. Vi erbjuder professionella massagebehandlingar anpassade just för dig.
+      </p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn-sage">Boka behandling</a>
+        <a href="#behandlingar" class="btn-ghost-white">Se behandlingar</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-visual">🌿</div>
+    <div class="hero-right-bottom">
+      <div class="mini-stat">
+        <div class="mini-num">12+</div>
+        <div class="mini-label">År av erfarenhet</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-num">500+</div>
+        <div class="mini-label">Nöjda kunder</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-num">4</div>
+        <div class="mini-label">Behandlingsrum</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-inner">
+    ✦ KLASSISK MASSAGE &nbsp;&nbsp; ✦ DJUPVÄVSMASSAGE &nbsp;&nbsp; ✦ HOTSTONE &nbsp;&nbsp; ✦ ANSIKTSBEHANDLING &nbsp;&nbsp; ✦ PAARMASSAGE &nbsp;&nbsp; ✦ PRESENTKORT &nbsp;&nbsp; ✦ KLASSISK MASSAGE &nbsp;&nbsp; ✦ DJUPVÄVSMASSAGE &nbsp;&nbsp; ✦ HOTSTONE &nbsp;&nbsp; ✦ ANSIKTSBEHANDLING &nbsp;&nbsp; ✦ PAARMASSAGE &nbsp;&nbsp; ✦ PRESENTKORT &nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- TREATMENTS -->
+<section class="section treatments-bg" id="behandlingar">
+  <div class="treatments-inner">
+    <div class="treat-head">
+      <div>
+        <div class="eyebrow">Våra behandlingar</div>
+        <h2 class="sec-title">Välj din <em>upplevelse</em></h2>
+      </div>
+      <a href="#priser" class="treat-link">Se alla priser →</a>
+    </div>
+    <div class="treat-grid">
+      <div class="treat-card reveal">
+        <span class="treat-icon">🤲</span>
+        <div class="treat-name">Klassisk massage</div>
+        <div class="treat-duration">60 min · 90 min</div>
+        <p class="treat-desc">Vår mest populära behandling. Lös upp spänningar, förbättra blodcirkulationen och känn hur kroppen slappnar av från topp till tå.</p>
+        <div class="treat-price">750 kr <span>/ 60 min</span></div>
+      </div>
+      <div class="treat-card reveal">
+        <span class="treat-icon">💆</span>
+        <div class="treat-name">Djupvävsmassage</div>
+        <div class="treat-duration">60 min · 90 min</div>
+        <p class="treat-desc">Intensivare tryck som når djupare muskellager. Perfekt för kroniska spänningar, idrottsskador och återhämtning.</p>
+        <div class="treat-price">850 kr <span>/ 60 min</span></div>
+      </div>
+      <div class="treat-card reveal">
+        <span class="treat-icon">🪨</span>
+        <div class="treat-name">Hot Stone</div>
+        <div class="treat-duration">75 min · 90 min</div>
+        <p class="treat-desc">Varma basaltstenar kombineras med mjuka massagerörelser för en djupt avslappnande och värmegivande upplevelse.</p>
+        <div class="treat-price">950 kr <span>/ 75 min</span></div>
+      </div>
+      <div class="treat-card reveal">
+        <span class="treat-icon">✨</span>
+        <div class="treat-name">Ansiktsbehandling</div>
+        <div class="treat-duration">60 min</div>
+        <p class="treat-desc">En skräddarsydd ansiktsbehandling med naturliga produkter. Rengöring, exfoliering och fuktgivning för strålande hy.</p>
+        <div class="treat-price">850 kr <span>/ 60 min</span></div>
+      </div>
+
+      <div class="treat-card reveal">
+        <span class="treat-icon">🌿</span>
+        <div class="treat-name">Avkopplande rygg</div>
+        <div class="treat-duration">30 min · 45 min</div>
+        <p class="treat-desc">En kortare fokuserad behandling av rygg, nacke och axlar — idealisk för dig med lite tid men stort behov av avkoppling.</p>
+        <div class="treat-price">450 kr <span>/ 30 min</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section exp-section" id="omoss">
+  <div class="exp-inner">
+    <div class="exp-text">
+      <div class="eyebrow">Om oss</div>
+      <h2 class="sec-title">Din fristad<br><em>i hjärtat</em><br>av Stockholm</h2>
+      <p>Karlaplan Massage grundades 2012 med en enkel vision — att skapa en plats där stressade stockholmare kan andas ut, återhämta sig och ta hand om sin kropp.</p>
+      <p>Våra legitimerade massageterapeuter har mångårig utbildning och erfarenhet. Vi lyssnar alltid på dina behov och anpassar varje behandling helt efter dig.</p>
+      <div class="exp-pillars">
+        <div class="pillar reveal">
+          <div class="pillar-dot"></div>
+          <div>
+            <div class="pillar-title">Legitimerade terapeuter</div>
+            <div class="pillar-desc">Alla våra massageterapeuter är utbildade och legitimerade med minst 3 års erfarenhet.</div>
+          </div>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-dot"></div>
+          <div>
+            <div class="pillar-title">Naturliga produkter</div>
+            <div class="pillar-desc">Vi använder enbart ekologiska och naturliga oljor och produkter — bra för din kropp och miljön.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="exp-visual reveal">
+      <div class="exp-box">
+        <div class="exp-corner tl"></div>
+        <div class="exp-corner br"></div>
+        🌿
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-bg" id="priser">
+  <div class="pricing-inner">
+    <div class="pricing-head">
+      <div class="eyebrow">Prislista</div>
+      <h2 class="sec-title">Transparenta <em>priser</em></h2>
+    </div>
+    <div class="price-list">
+      <div class="price-row reveal">
+        <div class="price-info">
+          <div class="price-name">Klassisk massage</div>
+          <div class="price-detail">60 minuter</div>
+        </div>
+        <div class="price-amount">750 kr <small>inkl. moms</small></div>
+      </div>
+      <div class="price-row reveal">
+        <div class="price-info">
+          <div class="price-name">Klassisk massage</div>
+          <div class="price-detail">90 minuter</div>
+        </div>
+        <div class="price-amount">1 050 kr <small>inkl. moms</small></div>
+      </div>
+      <div class="price-row reveal">
+        <div class="price-info">
+          <div class="price-name">Djupvävsmassage</div>
+          <div class="price-detail">60 minuter</div>
+        </div>
+        <div class="price-amount">850 kr <small>inkl. moms</small></div>
+      </div>
+      <div class="price-row reveal">
+        <div class="price-info">
+          <div class="price-name">Hot Stone massage</div>
+          <div class="price-detail">75 minuter</div>
+        </div>
+        <div class="price-amount">950 kr <small>inkl. moms</small></div>
+      </div>
+      <div class="price-row reveal">
+        <div class="price-info">
+          <div class="price-name">Ansiktsbehandling</div>
+          <div class="price-detail">60 minuter</div>
+        </div>
+        <div class="price-amount">850 kr <small>inkl. moms</small></div>
+      </div>
+
+      <div class="price-row reveal">
+        <div class="price-info">
+          <div class="price-name">Avkopplande rygg</div>
+          <div class="price-detail">30 minuter</div>
+        </div>
+        <div class="price-amount">450 kr <small>inkl. moms</small></div>
+      </div>
+
+    </div>
+    <p class="price-note">* Friskvårdsbidrag accepteras · Avbokning senast 24 timmar innan</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="kontakt">
+  <div class="contact-inner">
+    <div>
+      <div class="eyebrow">Boka & kontakta</div>
+      <h2 class="sec-title">Vi ser fram<br>emot att <em>välkomna</em><br>dig</h2>
+      <div class="c-items">
+        <div class="c-row reveal">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-lbl">Adress</div>
+            <div class="c-val">Karlavägen 32<br>114 31 Stockholm</div>
+          </div>
+        </div>
+        <div class="c-row reveal">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-lbl">Telefon</div>
+            <div class="c-val">08 555 012 34</div>
+          </div>
+        </div>
+        <div class="c-row reveal">
+          <div class="c-icon">✉️</div>
+          <div>
+            <div class="c-lbl">E-post</div>
+            <div class="c-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9bf9f4f0f5f2f5fcdbf0fae9f7faebf7faf5f6fae8e8fafcfeb5e8fe">[email&#160;protected]</a></div>
+          </div>
+        </div>
+        <div class="c-row reveal">
+          <div class="c-icon">🕐</div>
+          <div>
+            <div class="c-lbl">Öppettider</div>
+            <div class="c-val">Måndag–Fredag: 09:00–20:00<br>Lördag–Söndag: 10:00–18:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Bokningsförfrågan</div>
+      <div class="form-intro">Boka din behandling<br>— vi återkommer snart</div>
+      <form class="bform" action="https://formspree.io/f/xykdvwne" method="POST">
+        <div class="frow">
+          <div class="fg">
+            <label>Förnamn</label>
+            <input type="text" placeholder="Anna">
+          </div>
+          <div class="fg">
+            <label>Efternamn</label>
+            <input type="text" placeholder="Lindgren">
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Telefon</label>
+            <input type="tel" placeholder="070 000 00 00">
+          </div>
+          <div class="fg">
+            <label>E-post</label>
+            <input type="email" placeholder="anna@example.com">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Önskad behandling</label>
+          <select>
+            <option value="">Välj behandling...</option>
+            <option>Klassisk massage 60 min — 750 kr</option>
+            <option>Klassisk massage 90 min — 1 050 kr</option>
+            <option>Djupvävsmassage 60 min — 850 kr</option>
+            <option>Hot Stone 75 min — 950 kr</option>
+            <option>Ansiktsbehandling 60 min — 850 kr</option>
+
+            <option>Avkopplande rygg 30 min — 450 kr</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Önskad tid</label>
+          <input type="text" placeholder="T.ex. tisdag eftermiddag eller 15 mars kl 14:00">
+        </div>
+        <div class="fg">
+          <label>Övriga önskemål</label>
+          <textarea rows="4" placeholder="Berätta gärna om eventuella önskemål, skador eller allergier vi bör känna till..."></textarea>
+        </div>
+        <button type="submit" class="fsub">Skicka bokning</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo-main">Karlaplan</div>
+      <div class="f-logo-sub">Massage & Spa · Stockholm</div>
+      <p class="f-desc">En fristad för kropp och själ mitt i Stockholm. Välkommen att boka din behandling hos oss — vi tar hand om dig.</p>
+    </div>
+    <div class="fcol">
+      <div class="fcol-title">Behandlingar</div>
+      <ul>
+        <li><a href="#behandlingar">Klassisk massage</a></li>
+        <li><a href="#behandlingar">Djupvävsmassage</a></li>
+        <li><a href="#behandlingar">Hot Stone</a></li>
+        <li><a href="#behandlingar">Ansiktsbehandling</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <div class="fcol-title">Information</div>
+      <ul>
+        <li><a href="#omoss">Om oss</a></li>
+        <li><a href="#priser">Prislista</a></li>
+        <li><a href="#kontakt">Kontakt & bokning</a></li>
+        <li><a href="#kontakt">Hitta hit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Karlaplan Massage · Karlavägen 32, Stockholm · Alla rättigheter förbehållna</p>
+    <p>Friskvårdsbidrag accepteras</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Form
+  function sendForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.fsub');
+    const orig = btn.innerHTM
